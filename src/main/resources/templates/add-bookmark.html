@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Bookmark</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <h2>Add Bookmark</h2>
+
+    <p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+    <form th:action="@{/bookmarks}" th:object="${bookmark}" method="post">
+
+        <label>Title:</label><br>
+        <input type="text" th:field="*{title}" required>
+        <br>
+        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:red"></span>
+
+        <br><br>
+
+        <label>URL:</label><br>
+        <input type="url" th:field="*{url}" placeholder="https://example.com" required>
+        <br>
+        <span th:if="${#fields.hasErrors('url')}" th:errors="*{url}" style="color:red"></span>
+
+        <br><br>
+
+        <button type="submit">Save</button>
+        <a th:href="@{/bookmarks}">Back to list</a>
+
+    </form>
+
+</body>
+</html>

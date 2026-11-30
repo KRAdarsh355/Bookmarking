@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login / Register</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .auth { display: flex; gap: 3rem; flex-wrap: wrap; }
+        .auth > div { flex: 1; min-width: 260px; }
+        .err { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h2>Personal Bookmarks</h2>
+
+    <div class="auth">
+
+        <!-- LOGIN -->
+        <div>
+            <h3>Login</h3>
+            <p th:if="${param.error}" class="err">Invalid username or password.</p>
+            <p th:if="${param.logout}" style="color:green">You have been logged out.</p>
+
+            <form th:action="@{/login}" method="post">
+                <label>Username:</label><br>
+                <input type="text" name="username" required>
+                <br><br>
+                <label>Password:</label><br>
+                <input type="password" name="password" required>
+                <br><br>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+
+        <!-- REGISTER -->
+        <div>
+            <h3>New here? Register</h3>
+
+            <form th:action="@{/register}" th:object="${user}" method="post">
+                <label>Username:</label><br>
+                <input type="text" th:field="*{username}" minlength="3" maxlength="30" required>
+                <br>
+                <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="err"></span>
+                <br><br>
+
+                <label>Password:</label><br>
+                <input type="password" th:field="*{password}" minlength="6" required>
+                <br>
+                <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="err"></span>
+                <br><br>
+
+                <button type="submit">Register</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
