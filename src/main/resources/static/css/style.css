@@ -1,0 +1,280 @@
+
+/* =========================================
+   PERSONAL BOOKMARKING SITE
+   Light Bisque & OliveDrab Theme
+   ========================================= */
+
+:root {
+    --bg: #f5e6cc;
+    --surface: #fff8ed;
+    --surface-hover: #f1e5d2;
+
+    --primary: #6b8e23;
+    --primary-hover: #556f1b;
+    --primary-light: #e6edda;
+
+    --text: #383b25;
+    --muted: #77765f;
+    --border: #dfd2b9;
+
+    --danger: #b94a48;
+    --success: #527a35;
+}
+
+/* ---------- Global Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding: 40px 24px;
+}
+
+/* ---------- Headings ---------- */
+
+h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+    color: var(--text);
+}
+
+/* ---------- Authentication Layout ---------- */
+
+.auth {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.auth > div {
+    flex: 1;
+    min-width: 280px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 5px 18px rgba(75, 65, 35, 0.06);
+}
+
+/* ---------- Forms ---------- */
+
+form {
+    width: 100%;
+}
+
+label {
+    display: inline-block;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 7px;
+}
+
+input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]) {
+    width: 100%;
+    min-height: 42px;
+    background: #fffdf8;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(107, 142, 35, 0.13);
+}
+
+input::placeholder {
+    color: #aaa38e;
+}
+
+/* ---------- Buttons ---------- */
+
+/* General buttons: search, logout, edit, delete, etc. */
+
+button,
+input[type="submit"],
+input[type="button"],
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-height: 34px;
+    padding: 7px 14px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 0.86rem;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 3px 8px rgba(85, 111, 27, 0.18);
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* Login and registration buttons */
+
+.auth button,
+.auth input[type="submit"] {
+    width: 100%;
+    min-height: 40px;
+    margin-top: 10px;
+}
+
+/* Logout links */
+
+a[href*="logout"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+a[href*="logout"]:hover {
+    background: var(--primary-hover);
+}
+
+/* ---------- Links ---------- */
+
+a {
+    color: var(--primary-hover);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Error and Status Messages ---------- */
+
+.err {
+    color: var(--danger);
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+p[style*="color:green"] {
+    color: var(--success) !important;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+p.err {
+    margin-bottom: 15px;
+}
+
+/* ---------- Tables ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--primary-light);
+    color: var(--text);
+    font-weight: 600;
+}
+
+tr:hover td {
+    background: var(--surface-hover);
+}
+
+/* ---------- Responsive Design ---------- */
+
+@media (max-width: 650px) {
+    body {
+        padding: 25px 15px;
+    }
+
+    h2 {
+        font-size: 1.7rem;
+        margin-bottom: 25px;
+    }
+
+    .auth {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .auth > div {
+        width: 100%;
+        padding: 24px;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+
+    th,
+    td {
+        padding: 9px;
+    }
+}
